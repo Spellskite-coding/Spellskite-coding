@@ -1,9 +1,9 @@
 # 🛡️ Enzo Demaretz — CTI/DFIR Analyst
 
-CTI/DFIR Analyst on a purple team, with expertise in threat intelligence, DFIR, security engineering, web pentesting , AI security and user security awareness training.
+CTI/DFIR Analyst on a purple team, with expertise in threat intelligence, DFIR, security engineering, web pentesting, AI security and user security awareness training.
 Passionate about networking, system architecture, security tool development and malware analysis.
 
-📍 Independent purple team cybersecurity consultant **currently on hold** (my current full-time role takes up all my time) — the tools below were developed in that context and keep evolving in my personal time.
+📍 Former independent purple team cybersecurity consultant: I **closed my business in September 2026** to focus on my full-time role. The tools below were developed in that context and keep evolving in my personal time.
 
 ---
 
@@ -300,5 +300,4 @@ Guide of tools and commands for the cybersecurity community.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/enzo-demaretz-40b5083a6/)
 [![TryHackMe](https://img.shields.io/badge/TryHackMe-Top%201%25-212C42?style=flat-square&logo=tryhackme&logoColor=white)](https://tryhackme.com/p/Spellskite)
-[![Website](https://img.shields.io/badge/Website-safeblueconseil.fr-000000?style=flat-square)](https://safeblueconseil.fr/)
 [![Email](https://img.shields.io/badge/Email-enzo.demaretz.pro%40gmail.com-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:enzo.demaretz.pro@gmail.com)
