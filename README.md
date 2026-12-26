@@ -47,7 +47,8 @@ Passionate about networking, system architecture, security tool development and 
 ### [Warden](https://github.com/Spellskite-coding/Warden)
 Standalone EDR for Linux workstations, written in Rust — **no server, no cloud dependency, no agent-to-collector traffic**: a single hardened local systemd service, with an optional graphical interface.
 
-- Four independent detection modules, each with its own monitoring loop: **ransomware** (fanotify, high-entropy write bursts tracked per process/directory/globally, per-machine randomized honeypots), **persistence** (inotify on cron, sudoers.d, systemd units, XDG autostart, profile.d, rc files — with heuristics on reverse shells and curl-pipe-shell), **privilege escalation** (unexpected setuid/setgid binaries) and **malicious signatures** (live YARA scanning via fanotify and on-demand)
+- Five independent detection modules, each with its own monitoring loop: **ransomware** (fanotify, high-entropy write bursts tracked per process/directory/globally, per-machine randomized honeypots), **persistence** (inotify on cron, sudoers.d, systemd units, XDG autostart, profile.d, rc files — with heuristics on reverse shells and curl-pipe-shell), **privilege escalation** (unexpected setuid/setgid binaries), **malicious signatures** (live YARA scanning via fanotify and on-demand) and **infostealers** (credential theft, detailed below)
+- **Infostealer module**: watches the credential stores Linux stealers go after (browsers, crypto wallets, password managers, SSH/GnuPG keys, cloud and developer tokens, messaging sessions, desktop keyring), with an allowlist of the programs that legitimately open each one. When an untrusted job opens several distinct stores in a short window, enforce mode **refuses the open that crosses the threshold before anything is read** (fanotify permission events), stops the job and quarantines the program behind it; decoy wallets add a second tripwire
 - Optional **eBPF** module (tracepoints on process execution and network connections) for visibility into fileless execution, beyond what file monitoring alone allows
 - Enforce-mode response: process termination via **pidfd** (immune to PID-reuse races, with fallback to a classic `kill`), quarantine of affected files
 - Hardened through several rounds of **real-world red-team testing** against the active detection modules (fanotify TOCTOU window bypasses, package-manager spoofing, burst-detector evasion...), each confirmed lead reproduced in real conditions and then fixed
@@ -239,14 +240,27 @@ Cross-platform PDF ↔ DOCX conversion, 100% local: no network access required, 
 
 ## 📚 Other Projects
 
+### [CTI Analysis](https://github.com/Spellskite-coding/CTI_Analysis)
+Threat intelligence investigations published as PDF reports, each following one case from the first lead to the conclusions.
+
+- **Open sources and passive analysis**: domain and DNS records, public scanners, ad transparency data
+- **Rated conclusions**: every key judgement carries a confidence level, and discarded leads are documented alongside the findings
+- **Usable indicators**: defanged IOCs with a usage note, including what should *not* be blocked
+- First report: a fake French artisan shop, its invented craftspeople and the Google Ads account behind its traffic
+
+![CTI](https://img.shields.io/badge/CTI-Threat%20Intelligence-1f6feb?style=flat-square)
+![OSINT](https://img.shields.io/badge/OSINT-Passive%20Analysis-2ea44f?style=flat-square)
+
 ### [Security System Administrator](https://github.com/Spellskite-coding/Security_System_Administrator)
-Security homelab integrating several interconnected SOC, detection and IT management building blocks:
+Security homelab integrating several interconnected SOC, detection and IT management building blocks, documented as step-by-step PDF guides:
 
 - **SOC on Wazuh**: alert centralization and correlation
 - **Wazuh ↔ GLPI integration**: critical alerts automatically trigger ticket creation in GLPI via the API
 - **On-the-fly malware detection**: a **Samba** share hosts the SOC, GLPI and shared files; as soon as a file is dropped there, Wazuh raises a drop alert, **ClamAV** scans the file, and the result is reported back into Wazuh
 - **FreeBSD host**: runs the **Suricata** IDS and hosts a dedicated jail exposing the **Cowrie** honeypot
 - **Enterprise Cisco networks**: designed and secured in Packet Tracer
+- **Hardened Rocky Linux 9 server on a Raspberry Pi 4**: SELinux enforcing from the first boot with every denial read and fixed, key-only SSH, a confined WordPress wiki with no outbound access for PHP, automated weekly maintenance and **Zabbix** monitoring
+- **Windows Server 2025 Active Directory lab on KVM**: AD DS, DNS and DHCP on an isolated network, OU design with least-privilege delegation, a Windows 11 client with TPM 2.0 and Secure Boot joined to the domain, and a Group Policy verified on the client
 
 <img src="assets/demos/security_system_administrator_demo.png" alt="Security System Administrator homelab dashboard example" width="700">
 
@@ -258,6 +272,10 @@ Security homelab integrating several interconnected SOC, detection and IT manage
 ![Cowrie](https://img.shields.io/badge/Cowrie-Honeypot%20(jail)-grey?style=flat-square)
 ![Suricata](https://img.shields.io/badge/Suricata-IDS-D0242B?style=flat-square)
 ![Cisco Packet Tracer](https://img.shields.io/badge/Cisco-Packet%20Tracer-1BA0D7?style=flat-square&logo=cisco&logoColor=white)
+![Rocky Linux](https://img.shields.io/badge/Rocky%20Linux%209-SELinux-10B981?style=flat-square&logo=rockylinux&logoColor=white)
+![Zabbix](https://img.shields.io/badge/Zabbix-Monitoring-D40000?style=flat-square)
+![Windows Server](https://img.shields.io/badge/Windows%20Server%202025-Active%20Directory-0078D6?style=flat-square)
+![KVM](https://img.shields.io/badge/KVM-libvirt-informational?style=flat-square)
 
 ### [Binary Analysis](https://github.com/Spellskite-coding/Binary_Analysis)
 Malicious binary analysis reports, covering:
